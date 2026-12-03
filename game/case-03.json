@@ -9,16 +9,21 @@
       "title": "La PR muette",
       "type": "enquête",
       "context": "« Avant, chaque PR s'allumait en vert ou en rouge. Maintenant, plus rien. » (l'ex-DevOps de TheSpoon)",
-      "todo": "Demande à Claude d'ouvrir une PR sur ton dépôt avec un petit changement. Ouvre la PR sur GitHub et regarde l'onglet Checks. Envoie /game-review S3-1 suivi de deux phrases : ce qui se passe à l'ouverture de la PR, et ce qui devrait se passer.",
+      "todo": "Demande à Claude de se remettre sur la branche main, récupérer le nouveau code et ouvrir une nouvelle branche \"feature/spoon-only-home-page\". Demande à Claude d'ouvrir une PR sur ton dépôt avec un petit changement : enlever toute référence dans la home page aux plats qui ne se mangent pas à la cuillère (ex: risotto, pizza, etc.). Ouvre la PR sur GitHub et regarde l'onglet Checks. Tu peux demander à Claude où se trouve ta PR sur GitHub. Envoie /game-review S3-1 suivi de deux phrases : ce qui se passe, et ce qui devrait se passer. Garde la PR ouverte : elle sert au niveau 2.",
       "acceptanceCriteria": [
-        "Une PR est ouverte sur le dépôt du participant.",
+        "La branche feature/spoon-only-home-page part du main à jour du dépôt.",
+        "Une PR est ouverte depuis cette branche, et son changement retire de la page d'accueil les plats qui ne se mangent pas à la cuillère.",
         "Le participant constate qu'aucune vérification ni aucun déploiement ne se lance.",
         "Il dit ce qui devrait se passer : lancer les tests, et montrer le changement avant le merge."
       ],
       "deliverables": [
         "Le lien de la PR et deux phrases dans le message de relecture Claude Code."
       ],
-      "words": ["VALISE", "PALIER", "GUICHET"]
+      "words": [
+        "VALISE",
+        "PALIER",
+        "GUICHET"
+      ]
     },
     {
       "id": "S3-2",
@@ -26,26 +31,32 @@
       "title": "Vérifier et montrer",
       "type": "atelier",
       "context": "« Avant de changer ma page, je veux la voir. » (la gérante d'un restaurant partenaire)",
-      "todo": "Demande à Claude une CI qui lance les tests sur chaque PR et déploie une préview de la PR. Lis le fichier avant de pousser. Pousse sur la PR du niveau 1, attends la fin des vérifications et ouvre le lien de la préview. Envoie /game-review S3-2 avec le lien de la PR.",
+      "todo": "Demande à Claude, depuis une nouvelle branche, de faire une CI qui lance les tests sur chaque PR et déploie une préview de la PR. Les réglages pour le déploiement sur le cloud du projet (GCP) sont déjà dans le dépôt. Lis le fichier avant de les \"push\". Pousse la PR. Attends la fin des vérifications, puis ouvre le lien de la préview. Envoie /game-review S3-2 avec le lien de la PR. Attention : la préview partage la base de donnée de production. Ne demande aucun changement de structure de la base de données depuis cette préview.",
       "acceptanceCriteria": [
-        "Un workflow GitHub Actions se lance sur chaque PR et exécute les tests.",
-        "Le même workflow déploie une préview sans déplacer le trafic de production, et la PR affiche son lien.",
-        "La préview ne lance pas de migration : elle partage la base de production.",
+        "Le travail est fait sur une nouvelle branche, ni main ni feature/spoon-only-home-page, et poussé dans une nouvelle PR.",
+        "Un workflow se lance sur chaque PR et exécute les tests.",
+        "Il déploie une préview sans toucher au trafic de production, et la PR affiche son lien.",
+        "La préview ne lance pas de migration.",
         "Sur la PR, les vérifications sont passées et le lien de la préview répond."
       ],
       "deliverables": [
         "Le workflow sur la branche de la PR et le lien de la PR."
       ],
-      "words": ["TRENCH", "PLANTON", "CONSIGNE"]
+      "words": [
+        "TRENCH",
+        "PLANTON",
+        "CONSIGNE"
+      ]
     },
     {
       "id": "S3-3",
       "level": 3,
       "title": "Livrer au merge",
       "type": "atelier",
-      "context": "« Le vendredi soir, je lançais la mise en production à la main. Une fois, j'ai oublié. » (l'ex-DevOps de TheSpoon)",
-      "todo": "Demande à Claude que la CI déploie en production à chaque merge sur main. L'ancien fichier est dans l'historique git : le reprendre est permis. Fusionne la PR, suis le déploiement dans l'onglet Actions et ouvre le site de production. Envoie /game-review S3-3 avec le lien du déploiement.",
+      "context": "« Le vendredi soir, il lançait la mise en production à la main. » (ton ex-DevOps)",
+      "todo": "Demande à Claude que la CI déploie en production à chaque merge sur main. L'ancien fichier est dans l'historique git : le reprendre est permis. Fusionne la PR. Suis le déploiement dans l'onglet Actions. Ouvre le site de production. Envoie /game-review S3-3 avec le lien du déploiement.",
       "acceptanceCriteria": [
+        "Le workflow de déploiement est écrit sur une nouvelle branche, ni main ni une branche des niveaux 1 et 2, et arrive sur main par une PR fusionnée.",
         "Un workflow se lance à chaque push sur main et déploie en production.",
         "Après le merge, son exécution sur main est passée.",
         "Le site de production répond et sert le commit fusionné."
@@ -53,8 +64,12 @@
       "deliverables": [
         "Le workflow sur main et le lien de son exécution."
       ],
-      "words": ["CORBILLARD", "PARDESSUS", "MATRICULE"]
+      "words": [
+        "CORBILLARD",
+        "PARDESSUS",
+        "MATRICULE"
+      ]
     }
   ],
-  "note": "Case 3 has three levels, no A/B and no prepared branch. Before the session, ci.yml and deploy.yml were removed from the template and every attendee repo (af975f8). 1 open a PR and see that nothing runs, 2 have the agent write a CI that runs the tests and deploys a tagged Cloud Run preview, 3 have the agent write the production deploy on push to main. GCP access is already set up: repo variables, Workload Identity, secrets."
+  "note": "Case 3 has three levels, no A/B and no prepared branch. Before the session, ci.yml and deploy.yml were removed from the template and every attendee repo (af975f8). 1 from an up-to-date main, branch feature/spoon-only-home-page, open a PR that removes non-spoon dishes from the home page and see that nothing runs, 2 on a new branch, have the agent write a CI that runs the tests and deploys a tagged Cloud Run preview, 3 on a new branch, have the agent write the production deploy on push to main. GCP access is already set up: repo variables, Workload Identity, secrets."
 }
