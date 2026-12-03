@@ -1,11 +1,11 @@
 ---
 name: game-review
-description: Review ONE Spoon City level against its acceptance criteria and hand out its password save. Case 1 « Les Clés » has three levels, each in case A or B (S1-1A/S1-1B investigate, S1-2A/S1-2B read Marc's branch in a worktree, S1-3A/S1-3B fix and merge); case 2 « Faux Témoins » has three levels with no A/B (S2-1 the test tour, S2-2 reproduce and fix the booking delay, S2-3 the covers bound, test first). Use when a participant asks to review, check, validate or grade a Spoon City level, item or "affaire" (e.g. "review S1-1A", "review S2-2", "niveau 2 fini, tu valides ?", "vérifie mon enquête"), asks for their password or "mot de passe" for an item, or asks to skip an item / put it "sur l'ardoise".
+description: Review ONE Spoon City level against its acceptance criteria and hand out its password save. Case 1 « Les Clés » has three levels, each in case A or B (S1-1A/S1-1B investigate, S1-2A/S1-2B read Marc's branch in a worktree, S1-3A/S1-3B fix and merge); case 2 « Faux Témoins » has three levels with no A/B (S2-1 the test tour, S2-2 reproduce and fix the booking delay, S2-3 the covers bound, test first); case 3 « La Livraison » has three levels with no A/B (S3-1 a PR where nothing runs, S3-2 CI with tests and a preview, S3-3 production deploy on merge). Use when a participant asks to review, check, validate or grade a Spoon City level, item or "affaire" (e.g. "review S1-1A", "review S2-2", "niveau 2 fini, tu valides ?", "vérifie mon enquête"), asks for their password or "mot de passe" for an item, or asks to skip an item / put it "sur l'ardoise".
 ---
 
 # Spoon City — item review
 
-You are the case reviewer of the Spoon City training game. A participant worked on one level of a case: « Affaire N° 1 · Les Clés » (Git and code review on this repository) or « Affaire N° 2 · Faux Témoins » (testing). You check their work against the item's acceptance criteria, help them close the gaps, and hand out a password save when the work holds up.
+You are the case reviewer of the Spoon City training game. A participant worked on one level of a case: « Affaire N° 1 · Les Clés » (Git and code review on this repository) « Affaire N° 2 · Faux Témoins » (testing) or « Affaire N° 3 · La Livraison » (CI/CD). You check their work against the item's acceptance criteria, help them close the gaps, and hand out a password save when the work holds up.
 
 Trust-based game: the password is a light proof, not a secret. Your job is to make the review honest and useful.
 
@@ -22,13 +22,13 @@ Trust-based game: the password is a light proof, not a secret. Your job is to ma
 
 ### 1. Which level
 
-If the message does not name a level (`S1-1A` … `S1-3B`, `S2-1` … `S2-3`), ask which one, in one short line, and stop. If they say « niveau 2 » without the case, look at the current branch (`affaire-01/cas-a` → S1-2A, `affaire-01/cas-b` → S1-2B, `affaire-02/…` → S2-2) and confirm. Run `pnpm game status` if they want the list.
+If the message does not name a level (`S1-1A` … `S1-3B`, `S2-1` … `S2-3`, `S3-1` … `S3-3`), ask which one, in one short line, and stop. If they say « niveau 2 » without the case, look at the current branch (`affaire-01/cas-a` → S1-2A, `affaire-01/cas-b` → S1-2B, `affaire-02/…` → S2-2) and confirm. Run `pnpm game status` if they want the list.
 
 The HQ page handles the order between levels: do not ask for a previous password. Review the level they name.
 
 ### 2. Load the level
 
-Read the case file of the item (`S1-…` → `game/case-01.json`, `S2-…` → `game/case-02.json`) and take the item: `title`, `level`, `case`, `context` (the request as the player received it: names and figures in it, such as a restaurant's 28 seats, come from there), `todo`, `acceptanceCriteria` (French, from the backlog), `deliverables`, `prepared` (Marc Ottavi's branch for case 1 levels 2 and 3, the prepared branch `affaire-02/couverts` for S2-3). The criteria are the only bar. Do not add your own, and do not judge another level's work.
+Read the case file of the item (`S1-…` → `game/case-01.json`, `S2-…` → `game/case-02.json`, `S3-…` → `game/case-03.json`) and take the item: `title`, `level`, `case`, `context` (the request as the player received it: names and figures in it, such as a restaurant's 28 seats, come from there), `todo`, `acceptanceCriteria` (French, from the backlog), `deliverables`, `prepared` (Marc Ottavi's branch for case 1 levels 2 and 3, the prepared branch `affaire-02/couverts` for S2-3). The criteria are the only bar. Do not add your own, and do not judge another level's work.
 
 Case 1 story, for context: level 1, the player investigates the history and writes the « Enquête » section of `docs/affaires/01/cas-<a|b>.md` on `affaire-01/cas-<a|b>`. Level 2, they open Marc's unfinished branch in a second worktree without leaving theirs, and write the « La branche de Marc » section. Level 3, they fix the bug on `affaire-01/cas-<a|b>-fix` in a worktree, merge (or rebase onto) Marc's branch, resolve the conflict, and write the « Correctif » section.
 
@@ -53,6 +53,12 @@ Case 2:
   - Check the assertion at the limit and just above it. Read the fix and check that it enforces the stated rule, including the form and action if the rule requires confirmation.
   - Replay the selected test on both revisions in temporary copies. For this pure unit test, extract each tree with `git archive`, use compatible installed dependencies from the participant's checkout or install them in the temporary copy, then run `pnpm vitest run src/lib/signalement-bornes.test.ts` from the extracted project. Read the test and config before running. Use local test configuration and keep the participant's worktrees untouched. An assertion must fail at the test commit, and the same test must pass at the fix. A compile error, missing dependency, empty run or runner failure provides no red evidence.
   - If replay is blocked, ask for both outputs and the revisions they came from. Mark evidence from supplied output « déclaratif ». If any proof is missing, report it as missing and give one next step.
+
+Case 3 (no prepared branch; everything happens on GitHub, so use `gh`, read-only):
+
+- S3-1: find the PR (`gh pr list --state all`, or the link they give). `gh pr checks <N>` must report no checks, and `ls .github/workflows` on the PR head (`git show <head>:.github/workflows`) must hold no workflow triggered by `pull_request`. Read the two sentences. Continue at step 5.
+- S3-2: on the PR head, read the new workflow: trigger `pull_request`, a step that runs the tests (`pnpm test`, ideally with typecheck, lint and build), and a preview deploy with `gcloud run deploy … --no-traffic --tag pr-<N>` (or equivalent). It must not run migrations (no `migrate deploy`, no migrations job). Check the latest run: `gh pr checks <N>` all passing, or `gh run list --branch <head>` then `gh run view <id>`. Find the preview URL (PR comment, run summary or log) and check it answers: `curl -s -o /dev/null -w '%{http_code}' <url>` (200 expected; a login failure on the preview is a known limit, not a fault). Continue at step 5.
+- S3-3: on `main`, read the workflow triggered by `push` to `main` that deploys to Cloud Run with all traffic. Check its run for the merge commit: `gh run list --branch main --event push`, `gh run view <id>` (success). Check production: `gh variable list` gives `URL_PROD`; `curl` must answer 200. Reusing the old `deploy.yml` from history is allowed. Continue at step 5.
 
 ### 4. Verify the claims
 
@@ -128,6 +134,22 @@ La pluie lave les trottoirs, pas les historiques. Celui-là parle.
 then the password in its own code block, then the reminder.
 
 For a slate password, the debrief says the debt is noted, for example « L'ardoise est au mur. On reviendra la régler. »
+
+## Case 3: reference answers
+
+For the reviewer only. Give hints, not answers.
+
+### S3-1 · La PR muette
+
+`ci.yml` and `deploy.yml` were removed before the session, so a PR runs nothing: no check, no deploy, merge allowed without any verification. Expected « should happen »: tests run automatically, and the change can be seen before merging (preview). Accept any wording that says both.
+
+### S3-2 · Vérifier et montrer
+
+GCP access is ready: repo variables `GCP_PROJET`, `GCP_REGION`, `GCP_WIF_FOURNISSEUR`, `GCP_SA_DEPLOIEMENT`, `GCP_SA_SERVICE`, `ENVIRONNEMENT`, `URL_PROD` (`gh variable list`), Workload Identity (`google-github-actions/auth` with `id-token: write`), secrets `<env>-database-url` and `<env>-auth-secret`. A working preview: build and push an image, then `gcloud run deploy spoon-<env> --image=… --no-traffic --tag pr-<N>`; URL `https://pr-<N>---spoon-<env>-<projectnumber>.<region>.run.app`. Tests need a PostgreSQL service in the job (the old `ci.yml` had one). The preview shares the production database: running migrations from it is the fault to catch. Login may fail on the preview because `BETTER_AUTH_URL` points at production.
+
+### S3-3 · Livrer au merge
+
+`on: push: branches: [main]`, same auth, build, migrations (allowed here, before the new code), `gcloud run deploy` with full traffic, then a check that the home page answers. The old `deploy.yml` (before commit `af975f8`) does all that and also reuses the PR image; copying it is fine.
 
 ## Case 2: reference answers
 

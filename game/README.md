@@ -4,6 +4,8 @@ Spoon City is the noir game wrapped around the Product Building training. Sessio
 
 Session 2 is **« Affaire N° 2 · Faux Témoins »**: testing. Three levels, no A/B choice: `S2-1` « La visite des tests » (read the green booking test), `S2-2` « Les faux témoins » (reproduce and fix the two-hour booking delay), `S2-3` « 38 couverts sur une table de 3 » (choose a bound, test first, then the fix, on the prepared branch `affaire-02/couverts`).
 
+Session 3 is **« Affaire N° 3 · La Livraison »**: CI/CD. Three levels, no A/B choice, no prepared branch: `S3-1` « La PR muette » (open a PR, nothing runs), `S3-2` « Vérifier et montrer » (your agent writes a CI that runs the tests and deploys a preview), `S3-3` « Livrer au merge » (your agent writes the production deploy on merge to `main`).
+
 ## Play a level · case 1
 
 0. **Clone your own repo**, generated for you from this template: `gh repo clone thespoon-reloaded-org/the-spoon-<first-name>`. To do the fix, open Claude Code inside it and run `/installer-poste` (Node, pnpm, Postgres, demo data), then `nvm use`. The investigation only needs git. Your session-1 clone of the shared `the-spoon` repo is no longer needed: work in your own.
@@ -33,6 +35,14 @@ Fetch the exercise branches, switch to `affaire-02/retard` in your checkout and 
 1. **Level 1 · The test tour.** Run `TZ=UTC pnpm vitest run reservation-retard`. Read the green test in `src/lib/reservation-retard.test.ts` and send two sentences with `/game-review S2-1`. Explain what the test checks and what it misses about the booking delay.
 2. **Level 2 · The false witnesses.** Add the missing timing assertion and verify that it fails with the prepared source. Fix the source, run the same test file again and send `/game-review S2-2` from `affaire-02/retard`.
 3. **Level 3 · 38 covers.** Save any work on the delay branch and switch to `affaire-02/couverts` in the same checkout. Prepare a sentence giving your chosen rule and reason. Commit the boundary test after it fails on the prepared code, then commit the fix after the same test passes. Run `/game-review S2-3` with your sentence on the covers branch. The review checks both commits and the behavior.
+
+## Play a level · case 3
+
+Work in your own repo, on `main` up to date. Everything is done by asking Claude Code; read what it writes before it pushes.
+
+1. **Level 1 · The silent PR.** Ask Claude to open a PR with a small change. Look at the PR's Checks tab. Send `/game-review S3-1` with two sentences: what happens, and what should happen.
+2. **Level 2 · Check and show.** Ask Claude for a CI that runs the tests on every PR and deploys a preview of the PR (`gh variable list` shows the GCP settings already in place). No migrations from a preview: it shares the production database. Push to the level-1 PR, open the preview link, send `/game-review S3-2`.
+3. **Level 3 · Ship on merge.** Ask Claude for a production deploy on every push to `main` (the old file is in the git history: reusing it is fine). Merge the PR, follow the run in Actions, open the production site, send `/game-review S3-3`.
 
 ## Passwords
 
