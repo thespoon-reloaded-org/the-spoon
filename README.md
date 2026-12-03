@@ -309,8 +309,16 @@ exceptionnelles (congés d'août) et les pièces jointes des dossiers.
 
 ## Spoon City (training game)
 
-How to play, review an item with Claude Code and get its password: see
-[`game/README.md`](game/README.md).
+The game's skills (`/start-game`, `/game-review`) live in the private repository
+[`hymaia/spoon-city-game`](https://github.com/hymaia/spoon-city-game). Install them once in
+this repository, then run `/start-game` at the start of every session to update them:
+
+```bash
+npx skills add hymaia/spoon-city-game --all
+```
+
+The exercises are on the HQ page:
+https://artifacts.hymalab.com/hymaia-product-builders/spoon-city-hq/
 
 ## Console formateur
 
