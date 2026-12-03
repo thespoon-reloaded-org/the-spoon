@@ -9,7 +9,7 @@
       "title": "La PR muette",
       "type": "enquête",
       "context": "« Avant, chaque PR s'allumait en vert ou en rouge. Maintenant, plus rien. » (l'ex-DevOps de TheSpoon)",
-      "todo": "Demande à Claude de se remettre sur la branche main, récupérer le nouveau code et ouvrir une nouvelle branche \"feature/spoon-only-home-page\". Demande à Claude d'ouvrir une PR sur ton dépôt avec un petit changement : enlever toute référence dans la home page aux plats qui ne se mangent pas à la cuillère (ex: risotto, pizza, etc.). Ouvre la PR sur GitHub et regarde l'onglet Checks. Tu peux demander à Claude où se trouve ta PR sur GitHub. Envoie /game-review S3-1 suivi de deux phrases : ce qui se passe, et ce qui devrait se passer. Garde la PR ouverte : elle sert au niveau 2.",
+      "todo": "Demande à Claude de se remettre sur la branche main, récupérer le nouveau code et ouvrir une nouvelle branche \"feature/spoon-only-home-page\". Demande à Claude d'ouvrir une PR sur ton dépôt avec un petit changement : enlever toute référence dans la home page aux plats qui ne se mangent pas à la cuillère (ex: risotto, pizza, etc.). Ouvre la PR sur GitHub et regarde l'onglet Checks. Tu peux demander à Claude où se trouve ta PR sur GitHub. Envoie /game-review S3-1 suivi de deux phrases : ce qui se passe, et ce qui devrait se passer.",
       "acceptanceCriteria": [
         "La branche feature/spoon-only-home-page part du main à jour du dépôt.",
         "Une PR est ouverte depuis cette branche, et son changement retire de la page d'accueil les plats qui ne se mangent pas à la cuillère.",
@@ -54,7 +54,7 @@
       "title": "Livrer au merge",
       "type": "atelier",
       "context": "« Le vendredi soir, il lançait la mise en production à la main. » (ton ex-DevOps)",
-      "todo": "Demande à Claude que la CI déploie en production à chaque merge sur main. L'ancien fichier est dans l'historique git : le reprendre est permis. Fusionne la PR. Suis le déploiement dans l'onglet Actions. Ouvre le site de production. Envoie /game-review S3-3 avec le lien du déploiement.",
+      "todo": "Demande à Claude, depuis une nouvelle branche, que la CI déploie en production à chaque merge sur main. L'ancien fichier est dans l'historique git : le reprendre est permis. Fusionne la PR. Suis le déploiement dans l'onglet Actions. Ouvre le site de production. Envoie /game-review S3-3 avec le lien du déploiement.",
       "acceptanceCriteria": [
         "Le workflow de déploiement est écrit sur une nouvelle branche, ni main ni une branche des niveaux 1 et 2, et arrive sur main par une PR fusionnée.",
         "Un workflow se lance à chaque push sur main et déploie en production.",
