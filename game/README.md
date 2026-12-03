@@ -4,7 +4,7 @@ Spoon City is the noir game wrapped around the Product Building training. Sessio
 
 Session 2 is **« Affaire N° 2 · Faux Témoins »**: testing. Three levels, no A/B choice: `S2-1` « La visite des tests » (read the green booking test), `S2-2` « Les faux témoins » (reproduce and fix the two-hour booking delay), `S2-3` « 38 couverts sur une table de 3 » (choose a bound, test first, then the fix, on the prepared branch `affaire-02/couverts`).
 
-Session 3 is **« Affaire N° 3 · La Livraison »**: CI/CD. Three levels, no A/B choice, no prepared branch: `S3-1` « La PR muette » (open a PR, nothing runs), `S3-2` « Vérifier et montrer » (your agent writes a CI that runs the tests and deploys a preview), `S3-3` « Livrer au merge » (your agent writes the production deploy on merge to `main`).
+Session 3 is **« Affaire N° 3 · Aujourd'hui, pas de livraison »**: CI/CD. Three levels, no A/B choice, no prepared branch: `S3-1` « La PR muette » (open a PR, nothing runs), `S3-2` « Vérifier et montrer » (your agent writes a CI that runs the tests and deploys a preview), `S3-3` « Livrer au merge » (your agent writes the production deploy on merge to `main`).
 
 ## Play a level · case 1
 

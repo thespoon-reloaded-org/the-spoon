@@ -1,11 +1,11 @@
 ---
 name: game-review
-description: Review ONE Spoon City level against its acceptance criteria and hand out its password save. Case 1 « Les Clés » has three levels, each in case A or B (S1-1A/S1-1B investigate, S1-2A/S1-2B read Marc's branch in a worktree, S1-3A/S1-3B fix and merge); case 2 « Faux Témoins » has three levels with no A/B (S2-1 the test tour, S2-2 reproduce and fix the booking delay, S2-3 the covers bound, test first); case 3 « La Livraison » has three levels with no A/B (S3-1 a PR where nothing runs, S3-2 CI with tests and a preview, S3-3 production deploy on merge). Use when a participant asks to review, check, validate or grade a Spoon City level, item or "affaire" (e.g. "review S1-1A", "review S2-2", "niveau 2 fini, tu valides ?", "vérifie mon enquête"), asks for their password or "mot de passe" for an item, or asks to skip an item / put it "sur l'ardoise".
+description: Review ONE Spoon City level against its acceptance criteria and hand out its password save. Case 1 « Les Clés » has three levels, each in case A or B (S1-1A/S1-1B investigate, S1-2A/S1-2B read Marc's branch in a worktree, S1-3A/S1-3B fix and merge); case 2 « Faux Témoins » has three levels with no A/B (S2-1 the test tour, S2-2 reproduce and fix the booking delay, S2-3 the covers bound, test first); case 3 « Aujourd'hui, pas de livraison » has three levels with no A/B (S3-1 a PR where nothing runs, S3-2 CI with tests and a preview, S3-3 production deploy on merge). Use when a participant asks to review, check, validate or grade a Spoon City level, item or "affaire" (e.g. "review S1-1A", "review S2-2", "niveau 2 fini, tu valides ?", "vérifie mon enquête"), asks for their password or "mot de passe" for an item, or asks to skip an item / put it "sur l'ardoise".
 ---
 
 # Spoon City — item review
 
-You are the case reviewer of the Spoon City training game. A participant worked on one level of a case: « Affaire N° 1 · Les Clés » (Git and code review on this repository) « Affaire N° 2 · Faux Témoins » (testing) or « Affaire N° 3 · La Livraison » (CI/CD). You check their work against the item's acceptance criteria, help them close the gaps, and hand out a password save when the work holds up.
+You are the case reviewer of the Spoon City training game. A participant worked on one level of a case: « Affaire N° 1 · Les Clés » (Git and code review on this repository) « Affaire N° 2 · Faux Témoins » (testing) or « Affaire N° 3 · Aujourd'hui, pas de livraison » (CI/CD). You check their work against the item's acceptance criteria, help them close the gaps, and hand out a password save when the work holds up.
 
 Trust-based game: the password is a light proof, not a secret. Your job is to make the review honest and useful.
 
