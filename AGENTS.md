@@ -21,7 +21,7 @@ Specs live in `docs/specs/` and are implemented by an automated runner, one task
 - Run migrations before switching traffic, and only when the `prisma` label of the serving revision differs from `HEAD:prisma`. Tag the migration image (`--target migrator`) with that same `prisma/` tree so it is built once per schema version.
 - Check that the deployed site is TheSpoon, not just that it answers 200: the Cloud Run placeholder page also returns 200. Look for `<title>TheSpoon` in the home page.
 - gcloud is already installed on GitHub runners: `google-github-actions/auth` is enough, `setup-gcloud` is not needed.
-- The old `deploy.yml` in the git history predates these rules: if you reuse it, apply them. Any workflow that still builds the full `Dockerfile` must turn on the Docker build cache: `docker/setup-buildx-action` and `docker/build-push-action` with `cache-from: type=gha` and `cache-to: type=gha,mode=max`.
+- Any workflow that still builds the full `Dockerfile` must turn on the Docker build cache: `docker/setup-buildx-action` and `docker/build-push-action` with `cache-from: type=gha` and `cache-to: type=gha,mode=max`.
 - Bound every HTTP check against a deployed URL: `curl --max-time 20 --retry 3`. Without `--max-time`, a page that never answers blocks the job until Cloud Run's 5-minute timeout, once per retry.
 
 ## Database availability
