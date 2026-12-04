@@ -14,4 +14,12 @@ Specs live in `docs/specs/` and are implemented by an automated runner, one task
 
 ## CI/CD (GitHub Actions)
 
-When you write or change a workflow that builds the app's Docker image, turn on the Docker build cache: use `docker/setup-buildx-action` and `docker/build-push-action` with `cache-from: type=gha` and `cache-to: type=gha,mode=max`. Without it, every push rebuilds the image from scratch and the run takes minutes longer.
+- Preview deploys: do not rebuild the app in Docker. The checks job already runs `pnpm run build`: copy `.next/standalone`, `.next/static` and `public` into a folder and wrap it in a thin image with `Dockerfile.prebuilt`.
+- Keep the checks and the preview in one job, and build and push that image in the background while the tests run. Deploy only once the tests pass. Measured: the preview is up about 25 s after the tests end, against several minutes for a separate job that rebuilds the image.
+- gcloud is already installed on GitHub runners: `google-github-actions/auth` is enough, `setup-gcloud` is not needed.
+- Any workflow that builds the full `Dockerfile` (production) must turn on the Docker build cache: `docker/setup-buildx-action` and `docker/build-push-action` with `cache-from: type=gha` and `cache-to: type=gha,mode=max`.
+- Bound every HTTP check against a deployed URL: `curl --max-time 20 --retry 3`. Without `--max-time`, a page that never answers blocks the job until Cloud Run's 5-minute timeout, once per retry.
+
+## Database availability
+
+The training Cloud SQL instance is shared by every environment and is stopped every night from 00:00 to 07:00 (Paris time). During those hours, pages that query the database fail after 5 s (`connectionTimeoutMillis` in `src/lib/prisma.ts`), while pages that do not (such as `/connexion`) still work. A preview or production page failing at night is not a bug: check the time before debugging.

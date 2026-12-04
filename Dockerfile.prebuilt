@@ -1,0 +1,15 @@
+# Image de préview, à partir d'un build Next.js déjà fait par la CI.
+#
+# Le job « verifications » a déjà lancé `pnpm run build` : on ne refait ni
+# l'installation ni le build dans Docker, on copie juste le résultat
+# (mode standalone). Même image finale que la cible `runner` du Dockerfile.
+#
+#   docker build -f Dockerfile.prebuilt <dossier préparé par la CI>
+ARG NODE_VERSION=24.14.1
+FROM node:${NODE_VERSION}-slim
+WORKDIR /app
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=8080 HOSTNAME=0.0.0.0
+COPY --chown=node:node . ./
+USER node
+EXPOSE 8080
+CMD ["node", "server.js"]
