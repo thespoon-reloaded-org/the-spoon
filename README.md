@@ -309,13 +309,10 @@ exceptionnelles (congés d'août) et les pièces jointes des dossiers.
 
 ## Spoon City (training game)
 
-The game's skills (`/start-game`, `/game-review`) live in the private repository
-[`hymaia/spoon-city-game`](https://github.com/hymaia/spoon-city-game). Install them once in
-this repository, then run `/start-game` at the start of every session to update them:
-
-```bash
-npx skills add hymaia/spoon-city-game --all
-```
+Run `/start-game` at the start of every session. It installs or updates the review skill
+(`/game-review`) from the private repository
+[`hymaia/spoon-city-game`](https://github.com/hymaia/spoon-city-game), checks your setup and
+gives the link to today's exercises.
 
 The exercises are on the HQ page:
 https://artifacts.hymalab.com/hymaia-product-builders/spoon-city-hq/

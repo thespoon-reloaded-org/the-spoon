@@ -29,7 +29,6 @@ src/generated/
 # identifiants générés — des mots de passe, jamais dans le dépôt.
 .jeu-formation/
 
-# Spoon City game skills, installed with: npx skills add hymaia/spoon-city-game --all
+# Spoon City review skill, installed by /start-game from hymaia/spoon-city-game
 **/skills/game-review
-**/skills/start-game
 skills-lock.json
