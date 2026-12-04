@@ -16,8 +16,12 @@ Specs live in `docs/specs/` and are implemented by an automated runner, one task
 
 - Preview deploys: do not rebuild the app in Docker. The checks job already runs `pnpm run build`: copy `.next/standalone`, `.next/static` and `public` into a folder and wrap it in a thin image with `Dockerfile.prebuilt`.
 - Keep the checks and the preview in one job, and build and push that image in the background while the tests run. Deploy only once the tests pass. Measured: the preview is up about 25 s after the tests end, against several minutes for a separate job that rebuilds the image.
+- Production deploys reuse the tested preview, they do not rebuild it. Label each preview revision with the git tree it was built from (`arbre=$(git rev-parse 'HEAD^{tree}')`; on a PR, GitHub checks out the PR merged into `main`) and with `prisma=$(git rev-parse HEAD:prisma)`. On `main`, look for the revision whose `arbre` label matches `HEAD^{tree}` and switch traffic to it with `gcloud run services update-traffic --to-revisions=<revision>=100`. This takes a few seconds and works after a merge or a rebase merge of a PR that is up to date with `main`. If no revision matches (direct push, outdated PR), build like the PR CI and deploy.
+- After a `--no-traffic` preview, traffic stays pinned to one revision: a plain `gcloud run deploy` creates a revision that gets no traffic. Always switch traffic explicitly (`update-traffic --to-revisions=…` or `--to-latest`).
+- Run migrations before switching traffic, and only when the `prisma` label of the serving revision differs from `HEAD:prisma`. Tag the migration image (`--target migrator`) with that same `prisma/` tree so it is built once per schema version.
+- Check that the deployed site is TheSpoon, not just that it answers 200: the Cloud Run placeholder page also returns 200. Look for `<title>TheSpoon` in the home page.
 - gcloud is already installed on GitHub runners: `google-github-actions/auth` is enough, `setup-gcloud` is not needed.
-- Any workflow that builds the full `Dockerfile` (production) must turn on the Docker build cache: `docker/setup-buildx-action` and `docker/build-push-action` with `cache-from: type=gha` and `cache-to: type=gha,mode=max`.
+- The old `deploy.yml` in the git history predates these rules: if you reuse it, apply them. Any workflow that still builds the full `Dockerfile` must turn on the Docker build cache: `docker/setup-buildx-action` and `docker/build-push-action` with `cache-from: type=gha` and `cache-to: type=gha,mode=max`.
 - Bound every HTTP check against a deployed URL: `curl --max-time 20 --retry 3`. Without `--max-time`, a page that never answers blocks the job until Cloud Run's 5-minute timeout, once per retry.
 
 ## Database availability
